@@ -2,7 +2,8 @@ import { Box, Divider, Flex, Icon, Skeleton, Spacer, Switch, Text, VStack } from
 import { useCallback, useEffect, useState } from "react";
 import { useThemeColors } from "../../../contexts/ThemeContext";
 import { Permission, useAuth } from "../../Router/AuthContext";
-import useWebSocket, { ReadyState } from "react-use-websocket";
+import { ReadyState } from "react-use-websocket";
+import { useWebSocket } from "react-use-websocket/dist/lib/use-websocket"; // workaround for vite 8
 import "./../../fixturebox.scss"
 import "./radiantheaters.scss"
 import { MdHourglassTop, MdLock } from "react-icons/md";

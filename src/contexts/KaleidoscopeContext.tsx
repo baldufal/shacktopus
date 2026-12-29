@@ -2,7 +2,10 @@ import { createContext, useContext, useState, useEffect, ReactNode } from 'react
 import { useAuth } from '../components/Router/AuthContext';
 import { FixturesData } from '../components/KaleidoscopePage/kaleidoscopeTypes';
 import { KNOWN_FIXTURES } from '../components/KaleidoscopePage/KNOWN_FIXTURES';
-import useWebSocket, { ReadyState } from 'react-use-websocket';
+import { useWebSocket } from "react-use-websocket/dist/lib/use-websocket"; // workaround for vite 8
+import { ReadyState } from 'react-use-websocket';
+
+
 import { FixtureName } from '../components/DashboardPage/obtainTiles';
 import { KaleidoscopeMessage } from './KaleidoscopeMessage';
 
@@ -26,7 +29,8 @@ export const KaleidoscopeProvider = ({ children }: { children: ReactNode }) => {
   const [error, setError] = useState<string | undefined>(undefined);
 
   const auth = useAuth();
-  const { sendMessage, lastMessage, readyState } = useWebSocket(`ws://${window.location.host}/api/kaleidoscope`);
+  const { sendMessage, lastMessage, readyState } = useWebSocket(`ws://${window.location.host}/api/kaleidoscope`,
+    { retryOnError: true });
 
   useEffect(() => {
     if (readyState === ReadyState.OPEN || readyState === ReadyState.CONNECTING) {

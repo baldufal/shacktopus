@@ -2,7 +2,8 @@ import { Box, Button, Divider, Flex, HStack, Icon, IconButton, Input, Modal, Mod
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useThemeColors } from "../../../contexts/ThemeContext";
 import { Permission, useAuth } from "../../Router/AuthContext";
-import useWebSocket, { ReadyState } from "react-use-websocket";
+import { ReadyState } from "react-use-websocket";
+import { useWebSocket } from "react-use-websocket/dist/lib/use-websocket"; // workaround for vite 8
 import "./../../fixturebox.scss"
 import { MdExpandLess, MdExpandMore, MdHourglassTop, MdLock } from "react-icons/md";
 import { TcUpdates, TcData, TcMessage } from "./ThermocontrolMessage";
@@ -62,8 +63,8 @@ function ThermocontrolDetails() {
 
     const writePermission = auth.userData && auth.userData.permissions.find((val) => val === Permission.HEATING) != undefined
 
-    const { sendMessage, lastMessage, readyState } = useWebSocket(`ws://${window.location.host}/api/thermocontrol`, { share: true, retryOnError: true });
-    //const { sendMessage, lastMessage, readyState } = useWebSocket(`ws://${window.location.host}/api/thermocontrol`, { share: true, retryOnError: true });
+    const { sendMessage, lastMessage, readyState } = useWebSocket(`ws://${window.location.host}/api/thermocontrol`,
+        { share: true, retryOnError: true });
 
 
     useEffect(() => {
@@ -210,7 +211,7 @@ function ThermocontrolDetails() {
                                     isDisabled={!writePermission}
                                     onClick={onOpenTemp}
                                 >{"🌡️ " + dataFromUI.target_temperature + "°C"}</Button>
-                                <Spacer/>
+                                <Spacer />
                                 <Button
                                     isDisabled={!writePermission}
                                     onClick={onOpenHum}
@@ -219,9 +220,9 @@ function ThermocontrolDetails() {
 
                             <Divider></Divider>
 
-                           <Flex width={"100%"} align={"center"} gap={"5px"}>
+                            <Flex width={"100%"} align={"center"} gap={"5px"}>
                                 <Text>Max heating power </Text>
-                                <Spacer/>
+                                <Spacer />
                                 <Button
                                     isDisabled={!writePermission}
                                     onClick={onOpenPower}
@@ -230,9 +231,9 @@ function ThermocontrolDetails() {
 
                             <Divider></Divider>
 
-                           <Flex width={"100%"} align={"center"} gap={"5px"}>
+                            <Flex width={"100%"} align={"center"} gap={"5px"}>
                                 <Text>Extra ventilation </Text>
-                                <Spacer/>
+                                <Spacer />
                                 <Button
                                     isDisabled={!writePermission}
                                     onClick={onOpenVent}

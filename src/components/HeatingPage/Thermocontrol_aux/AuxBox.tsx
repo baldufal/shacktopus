@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useThemeColors } from "../../../contexts/ThemeContext";
-import useWebSocket, { ReadyState } from "react-use-websocket";
+import { ReadyState } from "react-use-websocket";
+import { useWebSocket } from "react-use-websocket/dist/lib/use-websocket"; // workaround for vite 8
 import "./../../fixturebox.scss"
 import AuxDetails from "./AuxDetails";
 import ClimateDetails from "./ClimateDetails";
@@ -103,12 +104,12 @@ function AuxBox(props: { type: AuxBoxType }) {
 
     // THIS MUST BE KEPT UP TO DATE WITH AuxBoxes DEFINITION AT THE TOP
     switch (props.type) {
-        case AUX_BOXES.at(0)!.original:
-            return (<AuxDetails title={AUX_BOXES.at(0)!.display} loading={loading} error={error} dataFromAPI={dataFromAPI} borderColor={borderColor} />)
-        case AUX_BOXES.at(1)!.original:
-            return (<ClimateDetails title={AUX_BOXES.at(1)!.display} loading={loading} error={error} dataFromAPI={dataFromAPI} borderColor={borderColor} />)
-        case AUX_BOXES.at(2)!.original:
-            return (<HeatingEnergy title={AUX_BOXES.at(2)!.display} loading={loading} error={error} dataFromAPI={dataFromAPI} borderColor={borderColor} />)
+        case AUX_BOXES[0].original:
+            return (<AuxDetails title={AUX_BOXES[0].display} loading={loading} error={error} dataFromAPI={dataFromAPI} borderColor={borderColor} />)
+        case AUX_BOXES[1].original:
+            return (<ClimateDetails title={AUX_BOXES[1].display} loading={loading} error={error} dataFromAPI={dataFromAPI} borderColor={borderColor} />)
+        case AUX_BOXES[2].original:
+            return (<HeatingEnergy title={AUX_BOXES[2].display} loading={loading} error={error} dataFromAPI={dataFromAPI} borderColor={borderColor} />)
 
     }
 }

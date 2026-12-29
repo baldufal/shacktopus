@@ -1,4 +1,4 @@
-import { useDisclosure, Button, Drawer, DrawerOverlay, DrawerContent, DrawerCloseButton, DrawerHeader, DrawerBody, IconButton, Box, VStack, Switch, useColorMode, Divider, DrawerFooter, Text, Heading, Spacer, MenuItem, HStack, Icon, As } from "@chakra-ui/react";
+import { useDisclosure, Button, Drawer, DrawerOverlay, DrawerContent, DrawerCloseButton, DrawerHeader, DrawerBody, IconButton, Box, VStack, Switch, useColorMode, Divider, DrawerFooter, Text, Heading, Spacer, MenuItem, HStack, Icon } from "@chakra-ui/react";
 import { HamburgerIcon } from "@chakra-ui/icons";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../Router/AuthContext";
@@ -6,12 +6,13 @@ import { useThemeColors } from "../../contexts/ThemeContext";
 import { MdArchitecture, MdDashboard, MdLightbulb, MdSettings } from "react-icons/md";
 import { IoIosFlame } from "react-icons/io";
 import { TbScript } from "react-icons/tb";
+import { IconType } from "react-icons";
 
 export type MenuItem = {
     name: string;
     path: string;
     icon: JSX.Element;
-    as: As;
+    as: IconType;
     hide?: boolean;
 }
 
